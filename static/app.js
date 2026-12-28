@@ -42,21 +42,25 @@ window.LK_CFG_READY.then(() => { if (!S.fitted) map.setView(...fallbackView()); 
 const dark = matchMedia("(prefers-color-scheme: dark)");
 // tile layers come from prov.js (OpenStreetMap-based by default; Esri when configured), built per provider
 let tiles = {}, tilesFor = null;
-// The basemap chosen (Map / Terrain / Satellite) is remembered across reloads, per browser (localStorage, like
-// the other view preferences).
-const BASEMAPS = ["map", "topo", "sat"];
+// The basemap chosen (Map / Terrain / Satellite / Hybrid) is remembered across reloads, per browser (localStorage,
+// like the other view preferences).
+const BASEMAPS = ["map", "topo", "sat", "hybrid"];
 let basemap = (() => { try { const s = localStorage.getItem("meshdash.basemap"); return BASEMAPS.includes(s) ? s : "map"; } catch { return "map"; } })();
 let currentTiles = null;
-// The chosen basemap where this tiles provider has it (Satellite needs the Esri tiles), else the plain map. The
-// saved choice is kept, so a saved Satellite works once the config's Esri tiles arrive (they load after first use).
+// The chosen basemap where this tiles provider has it (Satellite and Hybrid need the Esri tiles), else the plain
+// map. The saved choice is kept, so a saved Satellite or Hybrid works once the config's Esri tiles arrive (they
+// load after first use).
 const shownBasemap = () => (basemap === "map" || tiles[basemap] ? basemap : "map");
 function applyTiles() {
   const p = lkTilesProvider();
   if (p !== tilesFor) {  // first run, or the config arrived and changed the provider
     tilesFor = p;
-    tiles = { light: lkTiles("light"), dark: lkTiles("dark"), topo: lkTiles("topo"), sat: lkTiles("sat") };
-    const satBtn = document.querySelector('#basemap [data-layer="sat"]');
-    if (satBtn) satBtn.hidden = !tiles.sat;
+    tiles = { light: lkTiles("light"), dark: lkTiles("dark"), topo: lkTiles("topo"), sat: lkTiles("sat"),
+      hybrid: lkTiles("hybrid") };
+    for (const k of ["sat", "hybrid"]) {  // offered only where the tiles provider has that imagery basemap
+      const btn = document.querySelector(`#basemap [data-layer="${k}"]`);
+      if (btn) btn.hidden = !tiles[k];
+    }
     if (currentTiles) { map.removeLayer(currentTiles); currentTiles = null; }
   }
   const b = shownBasemap();

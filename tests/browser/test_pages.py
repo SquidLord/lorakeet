@@ -74,6 +74,39 @@ def test_map_basemap_choice_is_remembered(page, demo_url):
     clean(page)
 
 
+def test_map_hybrid_basemap_comes_with_esri_tiles(page, demo_url):
+    # Hybrid is Esri imagery with roads and place labels: like Satellite, it needs [map] tiles = "esri". With the
+    # default OpenStreetMap tiles it isn't offered, and a saved Hybrid choice shows the plain map.
+    page.goto(demo_url + "/")
+    expect(page.locator("#nodelist li[data-id]").first).to_be_visible()
+    expect(page.locator('#basemap button[data-layer="hybrid"]')).to_be_hidden()
+    page.evaluate("localStorage.setItem('meshdash.basemap', 'hybrid')")
+    page.reload()
+    expect(page.locator("#nodelist li[data-id]").first).to_be_visible()
+    expect(page.locator('#basemap button[data-layer="map"]')).to_have_class("on")
+
+    def esri_config(route):
+        resp = route.fetch()
+        cfg = resp.json()
+        cfg["map"]["tiles"] = "esri"      # the server's own config, as an install with Esri tiles would report it
+        route.fulfill(response=resp, json=cfg)
+
+    page.route("**/api/config", esri_config)
+    page.reload()
+    expect(page.locator("#nodelist li[data-id]").first).to_be_visible()
+    expect(page.locator('#basemap button[data-layer="hybrid"]')).to_be_visible()
+    expect(page.locator('#basemap button[data-layer="hybrid"]')).to_have_class("on")    # the saved choice applies
+    srcs = page.eval_on_selector_all("#map img.leaflet-tile", "els => els.map(e => e.src)")
+    assert any("World_Imagery" in s for s in srcs)
+    assert any("Reference/World_Transportation" in s for s in srcs)
+    page.locator('#basemap button[data-layer="map"]').click()       # back to Map,
+    page.locator('#basemap button[data-layer="hybrid"]').click()    # then to Hybrid again: clicking saves it too
+    page.reload()
+    expect(page.locator("#nodelist li[data-id]").first).to_be_visible()
+    expect(page.locator('#basemap button[data-layer="hybrid"]')).to_have_class("on")
+    clean(page)
+
+
 def test_analytics_overview_and_a_node_page(page, demo_url):
     page.goto(demo_url + "/analytics.html#overview")
     expect(page.locator("#kpis")).to_contain_text("Packets heard")

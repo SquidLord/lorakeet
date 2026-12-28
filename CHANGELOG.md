@@ -10,6 +10,8 @@ Updates never remove or rewrite data you've logged. See "Updating" in the README
 
 - **Map page:** the Map / Terrain / Satellite basemap and the Links, Stale and Estimated show/hide boxes now keep
   their setting across reloads, per browser (like the other view preferences).
+- **Map page:** a **Hybrid** basemap (satellite imagery with roads and place labels), offered with the Esri tiles
+  like Satellite (`[map] tiles = "esri"`).
 
 ## 0.5.6 (2026-12-24)
 
