@@ -63,7 +63,7 @@ DEFAULTS = {
         "center": [],             # [lat, lon] used before any node has shared a position; empty = world view
         "zoom": 10,
         "tiles": "osm",           # "osm": OpenStreetMap standard tiles + OpenTopoMap; "esri": Esri's (their terms
-                                  # apply; the only choice with satellite and Hybrid imagery)
+                                  # apply; the only choice with satellite imagery and the Hybrid basemap)
     },
     "base": {
         "id": "",                 # a node to feature as the base station (e.g. "!1234abcd"); empty = none

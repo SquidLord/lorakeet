@@ -130,8 +130,8 @@ window.lkTiles = (kind) => {
       dark: () => e("Canvas/World_Dark_Gray_Base", "Tiles © Esri — Esri, HERE, Garmin, © OSM contributors"),
       topo: () => e("World_Topo_Map", "Tiles © Esri — Esri, HERE, Garmin, USGS, © OSM contributors"),
       sat: () => e("World_Imagery", "Imagery © Esri, Maxar, Earthstar Geographics"),
-      // imagery with the roads and place labels of Esri's reference services over it (what the map renderer calls
-      // Hybrid); the labels and roads are partly transparent so the imagery shows through
+      // Hybrid: satellite imagery with Esri's road and place-label reference services drawn over it; the reduced
+      // opacity keeps those overlays lighter than the imagery under them
       hybrid: () => L.layerGroup([
         e("World_Imagery", "Imagery © Esri, Maxar, Earthstar Geographics"),
         e("Reference/World_Transportation", "Roads © Esri — Esri, HERE, Garmin, © OSM contributors", { opacity: 0.5 }),
