@@ -137,6 +137,15 @@
       <feFuncB type="gamma" amplitude="1" exponent="1.32" offset="0"/>
     </feComponentTransfer>
   </filter>
+  <!-- From z17 up the imagery switches to a cooler capture whose shadows lean blue further still, so the map
+       container carries .lk-img-deep (app.css) and the same balance is carried further here: green up and blue down
+       again, most in the dark and middle tones. -->
+  <filter id="lk-imagery-wb-deep" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncG type="gamma" amplitude="1" exponent="0.86" offset="0"/>
+      <feFuncB type="gamma" amplitude="1" exponent="1.55" offset="0"/>
+    </feComponentTransfer>
+  </filter>
 </svg>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

@@ -85,13 +85,16 @@ $("basemap").addEventListener("click", (e) => {
 // to bring the zoom's darkest tones up to about 16 and its brightest to about 236, leaving the shadows some room —
 // stronger contrast crushes them, and a crushed shadow on these tiles is blue. The zoom sets --lk-img-contrast and
 // --lk-img-brightness on the map container and .lk-img-tone switches the filter on; below z12 the tiles are dark
-// overview greens that contrast would crush, so they stay as they are, and zooms past 17 use the 17 row.
+// overview greens that contrast would crush, so they stay as they are, and zooms past 17 use the 17 row. From z17
+// up the tiles also switch to a cooler capture: .lk-img-deep goes on from there and app.css ends the chain in the
+// deeper colour balance (index.html #lk-imagery-wb-deep) instead.
 const IMAGERY_TONE = { 12: [1.76, 1.10], 13: [1.46, 1.04], 14: [1.28, 1.02], 15: [1.16, 1.04], 16: [1.12, 1.02], 17: [1.14, 1.14] };
 function toneImagery() {
   const z = Math.round(map.getZoom());
   const tone = z >= 12 ? IMAGERY_TONE[Math.min(z, 17)] : null;
   const box = map.getContainer();
   box.classList.toggle("lk-img-tone", !!tone);
+  box.classList.toggle("lk-img-deep", z >= 17);
   if (!tone) return;
   box.style.setProperty("--lk-img-contrast", `${tone[0]}`);
   box.style.setProperty("--lk-img-brightness", `${tone[1]}`);
