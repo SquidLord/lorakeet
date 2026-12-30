@@ -131,10 +131,12 @@ window.lkTiles = (kind) => {
       topo: () => e("World_Topo_Map", "Tiles © Esri — Esri, HERE, Garmin, USGS, © OSM contributors"),
       sat: () => e("World_Imagery", "Imagery © Esri, Maxar, Earthstar Geographics"),
       // Hybrid: satellite imagery with Esri's road and place-label reference services drawn over it; the reduced
-      // opacity keeps those overlays lighter than the imagery under them
+      // opacity keeps those overlays lighter than the imagery under them, and the roads go through the
+      // #lk-thin-roads filter (index.html, .lk-thin-roads in app.css) to take the stroke weight down a notch —
+      // the tiles are raster, so a filter on their alpha is as near to thinner lines as they come
       hybrid: () => L.layerGroup([
         e("World_Imagery", "Imagery © Esri, Maxar, Earthstar Geographics"),
-        e("Reference/World_Transportation", "Roads © Esri — Esri, HERE, Garmin, © OSM contributors", { opacity: 0.5 }),
+        e("Reference/World_Transportation", "Roads © Esri — Esri, HERE, Garmin, © OSM contributors", { opacity: 0.4, className: "lk-thin-roads" }),
         e("Reference/World_Boundaries_and_Places", "Places © Esri — Esri, HERE, Garmin", { opacity: 0.8 }),
       ]),
     }[kind]();

@@ -99,6 +99,11 @@ def test_map_hybrid_basemap_comes_with_esri_tiles(page, demo_url):
     srcs = page.eval_on_selector_all("#map img.leaflet-tile", "els => els.map(e => e.src)")
     assert any("World_Imagery" in s for s in srcs)
     assert any("Reference/World_Transportation" in s for s in srcs)
+    # the road tiles carry the thin-road class, and the SVG filter its CSS names is on the page (a filter that isn't
+    # there would stop the layer drawing at all)
+    expect(page.locator(".leaflet-layer.lk-thin-roads img.leaflet-tile").first).to_have_attribute(
+        "src", re.compile("Reference/World_Transportation"))
+    expect(page.locator("#lk-thin-roads")).to_have_count(1)
     page.locator('#basemap button[data-layer="map"]').click()       # back to Map,
     page.locator('#basemap button[data-layer="hybrid"]').click()    # then to Hybrid again: clicking saves it too
     page.reload()

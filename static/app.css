@@ -418,6 +418,10 @@ pre.raw .anat-link { display: inline-block; margin-bottom: 6px; font: 600 12px s
 /* dark mode on the OpenStreetMap tiles (prov.js lkTiles): invert, then rotate the hues back */
 .lk-dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.35); }
 
+/* Hybrid's road tiles (prov.js lkTiles): the #lk-thin-roads filter in index.html shaves a fraction of a pixel
+   off every stroke, so the streets sit a little thinner on the imagery */
+.lk-thin-roads { filter: url(#lk-thin-roads); }
+
 /* key warning badge (prov.js keyBadge): compromised or shared public key */
 .kf-badge { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600;
   line-height: 18px; white-space: nowrap; vertical-align: 1px; cursor: help; color: var(--text-primary); border: 1px solid var(--warning); background: color-mix(in srgb, var(--warning) 18%, transparent); }

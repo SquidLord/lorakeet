@@ -116,6 +116,17 @@
 
 <div class="tip" id="tip" hidden></div>
 
+<!-- Hybrid's road tiles (prov.js lkTiles, .lk-thin-roads in app.css): blurring the tile's alpha and steepening it
+     back moves every edge in by a fraction of a pixel, which thins the road strokes — raster tiles can't be redrawn
+     with a lighter line weight. The colours stay the tiles' own; only the alpha is rewritten. -->
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+  <filter id="lk-thin-roads" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="0.35" result="soft"/>
+    <feComponentTransfer in="soft" result="mask"><feFuncA type="linear" slope="3" intercept="-1.75"/></feComponentTransfer>
+    <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+  </filter>
+</svg>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="prov.js"></script>
 <script src="app.js"></script>
