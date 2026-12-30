@@ -423,13 +423,13 @@ pre.raw .anat-link { display: inline-block; margin-bottom: 6px; font: 600 12px s
 .lk-thin-roads { filter: url(#lk-thin-roads); }
 
 /* Esri's imagery (prov.js World_Imagery: Satellite, and the base under Hybrid): the #lk-imagery-wb filter in
-   index.html takes the warm cast off the tiles, saturation and hue rotation bring the canopy back to a believable
-   green, and the contrast and brightness are set per zoom by app.js (--lk-img-contrast and --lk-img-brightness on the
-   map container, which carries .lk-img-tone from z12 up): the tiles are washed out from z12 in. Below z12 they are
-   dark overview greens that contrast would crush, so the filter stays off. */
+   index.html pulls the blue cast out of the tiles' shadows, a little saturation brings the colour back up, and the
+   contrast and brightness are set per zoom by app.js (--lk-img-contrast and --lk-img-brightness on the map container,
+   which carries .lk-img-tone from z12 up): the tiles are washed out from z12 in. Below z12 they are dark overview
+   greens that contrast would crush, so the filter stays off. */
 .lk-imagery { filter: none; }
 .lk-img-tone .lk-imagery {
-  filter: contrast(var(--lk-img-contrast)) brightness(var(--lk-img-brightness)) saturate(2) url(#lk-imagery-wb) hue-rotate(14deg);
+  filter: contrast(var(--lk-img-contrast)) brightness(var(--lk-img-brightness)) saturate(1.2) url(#lk-imagery-wb);
 }
 
 /* key warning badge (prov.js keyBadge): compromised or shared public key */

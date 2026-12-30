@@ -105,7 +105,7 @@ def test_map_hybrid_basemap_comes_with_esri_tiles(page, demo_url):
         "src", re.compile("Reference/World_Transportation"))
     expect(page.locator("#lk-thin-roads")).to_have_count(1)
     # the imagery under them carries the tone filter: the World_Imagery tiles get the .lk-imagery class, and the
-    # white-balance filter its CSS names is on the page (a url() that names nothing would stop the layer drawing)
+    # colour-balance filter its CSS names is on the page (a url() that names nothing would stop the layer drawing)
     expect(page.locator(".leaflet-layer.lk-imagery img.leaflet-tile").first).to_have_attribute(
         "src", re.compile("World_Imagery"))
     expect(page.locator("#lk-imagery-wb")).to_have_count(1)
@@ -116,9 +116,9 @@ def test_map_hybrid_basemap_comes_with_esri_tiles(page, demo_url):
     expect(layer).to_have_css("filter", "none")
     page.evaluate("map.setZoom(13, { animate: false })")
     expect(layer).to_have_css("filter", re.compile(
-        r'^contrast\(1\.8\) brightness\(0\.96\) saturate\(2\) url\("#lk-imagery-wb"\) hue-rotate\(14deg\)$'))
+        r'^contrast\(1\.46\) brightness\(1\.04\) saturate\(1\.2\) url\("#lk-imagery-wb"\)$'))
     page.evaluate("map.setZoom(16, { animate: false })")
-    expect(layer).to_have_css("filter", re.compile(r"^contrast\(1\.4\) brightness\(0\.98\) "))
+    expect(layer).to_have_css("filter", re.compile(r"^contrast\(1\.12\) brightness\(1\.02\) saturate\(1\.2\) "))
     page.locator('#basemap button[data-layer="map"]').click()       # back to Map,
     page.locator('#basemap button[data-layer="hybrid"]').click()    # then to Hybrid again: clicking saves it too
     page.reload()

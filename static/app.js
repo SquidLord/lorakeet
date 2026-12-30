@@ -81,11 +81,12 @@ $("basemap").addEventListener("click", (e) => {
 });
 
 // Esri's imagery (prov.js World_Imagery: Satellite, and the base under Hybrid's roads) comes washed out from z12 in,
-// so the .lk-imagery filter in app.css takes a contrast and brightness pair per zoom from this table. The zoom sets
-// --lk-img-contrast and --lk-img-brightness on the map container and .lk-img-tone switches the filter on; below z12
-// the tiles are dark overview greens that contrast would crush, so they stay as they are, and zooms past 17 use the
-// 17 row.
-const IMAGERY_TONE = { 12: [1.85, 1.10], 13: [1.80, 0.96], 14: [1.45, 1.00], 15: [1.40, 1.00], 16: [1.40, 0.98], 17: [1.40, 1.08] };
+// so the .lk-imagery filter in app.css takes a contrast and brightness pair per zoom from this table. Each row is fit
+// to bring the zoom's darkest tones up to about 16 and its brightest to about 236, leaving the shadows some room —
+// stronger contrast crushes them, and a crushed shadow on these tiles is blue. The zoom sets --lk-img-contrast and
+// --lk-img-brightness on the map container and .lk-img-tone switches the filter on; below z12 the tiles are dark
+// overview greens that contrast would crush, so they stay as they are, and zooms past 17 use the 17 row.
+const IMAGERY_TONE = { 12: [1.76, 1.10], 13: [1.46, 1.04], 14: [1.28, 1.02], 15: [1.16, 1.04], 16: [1.12, 1.02], 17: [1.14, 1.14] };
 function toneImagery() {
   const z = Math.round(map.getZoom());
   const tone = z >= 12 ? IMAGERY_TONE[Math.min(z, 17)] : null;
