@@ -112,10 +112,11 @@ def test_map_hybrid_basemap_comes_with_esri_tiles(page, demo_url):
     # the colour balance itself: green up, blue down, in the shadows and middle tones
     expect(page.locator("#lk-imagery-wb feFuncG")).to_have_attribute("exponent", "0.90")
     expect(page.locator("#lk-imagery-wb feFuncB")).to_have_attribute("exponent", "1.32")
-    # from z17 up the tiles switch to a cooler capture and the balance carries further
+    # from z17 up the tiles switch to a cooler, brighter capture: same green lift, a steeper blue curve, and a
+    # ladder row that leaves the tiles darker than the other rows do
     expect(page.locator("#lk-imagery-wb-deep")).to_have_count(1)
-    expect(page.locator("#lk-imagery-wb-deep feFuncG")).to_have_attribute("exponent", "0.86")
-    expect(page.locator("#lk-imagery-wb-deep feFuncB")).to_have_attribute("exponent", "1.55")
+    expect(page.locator("#lk-imagery-wb-deep feFuncG")).to_have_attribute("exponent", "0.92")
+    expect(page.locator("#lk-imagery-wb-deep feFuncB")).to_have_attribute("exponent", "1.80")
     # the tone follows the zoom (app.js IMAGERY_TONE): off where the tiles are already dark overview greens, its own
     # contrast and brightness from z12 up, and the deeper balance from z17 up
     layer = page.locator(".leaflet-layer.lk-imagery")
@@ -129,7 +130,7 @@ def test_map_hybrid_basemap_comes_with_esri_tiles(page, demo_url):
         r'^contrast\(1\.12\) brightness\(1\.02\) saturate\(1\.35\) url\("#lk-imagery-wb"\)$'))
     page.evaluate("map.setZoom(17, { animate: false })")
     expect(layer).to_have_css("filter", re.compile(
-        r'^contrast\(1\.14\) brightness\(1\.14\) saturate\(1\.35\) url\("#lk-imagery-wb-deep"\)$'))
+        r'^contrast\(1\.18\) brightness\(1\) saturate\(1\.35\) url\("#lk-imagery-wb-deep"\)$'))
     page.locator('#basemap button[data-layer="map"]').click()       # back to Map,
     page.locator('#basemap button[data-layer="hybrid"]').click()    # then to Hybrid again: clicking saves it too
     page.reload()

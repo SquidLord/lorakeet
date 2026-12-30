@@ -137,13 +137,13 @@
       <feFuncB type="gamma" amplitude="1" exponent="1.32" offset="0"/>
     </feComponentTransfer>
   </filter>
-  <!-- From z17 up the imagery switches to a cooler capture whose shadows lean blue further still, so the map
-       container carries .lk-img-deep (app.css) and the same balance is carried further here: green up and blue down
-       again, most in the dark and middle tones. -->
+  <!-- From z17 up the imagery switches to a cooler, brighter capture, and the map container carries .lk-img-deep
+       (app.css) so the chain ends in this balance instead: the same green lift as above, and a steeper blue curve —
+       the tiles lean blue much further there, most in the dark and middle tones. -->
   <filter id="lk-imagery-wb-deep" color-interpolation-filters="sRGB">
     <feComponentTransfer>
-      <feFuncG type="gamma" amplitude="1" exponent="0.86" offset="0"/>
-      <feFuncB type="gamma" amplitude="1" exponent="1.55" offset="0"/>
+      <feFuncG type="gamma" amplitude="1" exponent="0.92" offset="0"/>
+      <feFuncB type="gamma" amplitude="1" exponent="1.80" offset="0"/>
     </feComponentTransfer>
   </filter>
 </svg>

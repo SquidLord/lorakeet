@@ -427,8 +427,8 @@ pre.raw .anat-link { display: inline-block; margin-bottom: 6px; font: 600 12px s
    back up, and the contrast and brightness are set per zoom by app.js (--lk-img-contrast and --lk-img-brightness on
    the map container, which carries .lk-img-tone from z12 up): the tiles are washed out from z12 in. Below z12 they
    are dark overview greens that contrast would crush, so the filter stays off. From z17 up the tiles switch to a
-   cooler capture, so the map container also carries .lk-img-deep and the chain ends in #lk-imagery-wb-deep — the
-   same balance carried further. */
+   cooler, brighter capture, so the map container also carries .lk-img-deep and the chain ends in
+   #lk-imagery-wb-deep — the same green lift with a steeper blue curve to match. */
 .lk-imagery { filter: none; }
 .lk-img-tone .lk-imagery {
   filter: contrast(var(--lk-img-contrast)) brightness(var(--lk-img-brightness)) saturate(1.35) url(#lk-imagery-wb);
