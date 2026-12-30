@@ -127,13 +127,14 @@
     <feComposite in="SourceGraphic" in2="mask" operator="in"/>
   </filter>
   <!-- Colour balance for Esri's imagery (prov.js World_Imagery, .lk-imagery in app.css): the tiles' shadows and
-       trees lean blue. Curves rather than flat gains move them back where the cast is — the dark and middle tones —
-       and leave white roofs and roads neutral, which a gain on green would tint along with everything else. sRGB,
-       not the default linearRGB, so the exponents act on the values as seen. -->
+       trees lean blue and their greens are thin. Curves rather than flat gains move them back where the cast is —
+       green up, blue down, most in the dark and middle tones — and leave white roofs and roads neutral, which a gain
+       on green would tint along with everything else. sRGB, not the default linearRGB, so the exponents act on the
+       values as seen. -->
   <filter id="lk-imagery-wb" color-interpolation-filters="sRGB">
     <feComponentTransfer>
-      <feFuncG type="gamma" amplitude="1" exponent="0.95" offset="0"/>
-      <feFuncB type="gamma" amplitude="1" exponent="1.1" offset="0"/>
+      <feFuncG type="gamma" amplitude="1" exponent="0.92" offset="0"/>
+      <feFuncB type="gamma" amplitude="1" exponent="1.18" offset="0"/>
     </feComponentTransfer>
   </filter>
 </svg>
