@@ -110,8 +110,8 @@ def test_map_hybrid_basemap_comes_with_esri_tiles(page, demo_url):
         "src", re.compile("World_Imagery"))
     expect(page.locator("#lk-imagery-wb")).to_have_count(1)
     # the colour balance itself: green up, blue down, in the shadows and middle tones
-    expect(page.locator("#lk-imagery-wb feFuncG")).to_have_attribute("exponent", "0.92")
-    expect(page.locator("#lk-imagery-wb feFuncB")).to_have_attribute("exponent", "1.18")
+    expect(page.locator("#lk-imagery-wb feFuncG")).to_have_attribute("exponent", "0.90")
+    expect(page.locator("#lk-imagery-wb feFuncB")).to_have_attribute("exponent", "1.32")
     # the tone follows the zoom (app.js IMAGERY_TONE): off where the tiles are already dark overview greens, and its
     # own contrast and brightness from z12 up
     layer = page.locator(".leaflet-layer.lk-imagery")
