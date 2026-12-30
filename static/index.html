@@ -126,6 +126,12 @@
     <feComponentTransfer in="soft" result="mask"><feFuncA type="linear" slope="2.4" intercept="-1.07"/></feComponentTransfer>
     <feComposite in="SourceGraphic" in2="mask" operator="in"/>
   </filter>
+  <!-- White balance for Esri's imagery (prov.js World_Imagery, .lk-imagery in app.css): the tiles run a little warm,
+       so red comes down and blue goes up by a few percent — small enough that the streets stay grey rather than take
+       on a tint. sRGB, not the default linearRGB, so the numbers mean the multipliers they look like. -->
+  <filter id="lk-imagery-wb" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.97 0 0 0 0  0 1.01 0 0 0  0 0 1.04 0 0  0 0 0 1 0"/>
+  </filter>
 </svg>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
